@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter_application_1/auth/data/error/api_error_handler.dart';
 import 'package:flutter_application_1/auth/data/error/api_result.dart';
 import 'package:flutter_application_1/auth/data/profile_model.dart';
@@ -19,9 +17,7 @@ class AuthRepo {
         username: username,
         password: password,
       );
-      log(
-        "called logIn from authService with username: $username and password: $password",
-      );
+     
       await SecureStorageHelper.setSecureData(
         key: "accessToken",
         value: reponse.accessToken,
@@ -30,25 +26,22 @@ class AuthRepo {
         key: "refreshToken",
         value: reponse.refreshToken,
       );
-      log("Stored refresh token in secure storage.");
-      log("Returning success result with tokens.");
+      
       return ApiResult.success(reponse);
     } catch (e) {
-      log("Error occurred during logIn: $e");
-      log("Returning api error model.");
+      
       return ApiResult.error(ApiErrorHandler.handle(e));
     }
   }
 
   Future<ApiResult<ProfileModel>> getProfile() async {
     try {
-      log("Fetching profile data from authService...");
+   
       final profileModel = await _authService.getProfile();
-      log("Successfully fetched profile data: $profileModel");
+      
       return ApiResult.success(profileModel);
     } catch (e) {
-      log("Error occurred while fetching profile data: $e");
-      log("Returning api error model.");
+     
       return ApiResult.error(ApiErrorHandler.handle(e));
     }
   }
