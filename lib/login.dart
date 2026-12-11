@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/profile_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,9 +54,7 @@ class _LoginState extends State<Login> {
       username: _usernameController.text,
       password: _passwordController.text,
     );
-    log(
-      'Login button pressed with username: ${_usernameController.text} and password: ${_passwordController.text}',
-    );
+    
   }
 
   @override
@@ -156,14 +152,13 @@ class _LoginState extends State<Login> {
                           ..hideCurrentSnackBar();
                         log("Hiding current snackbar.");
                         if (state.status == AuthStatus.success) {
-                          log("Login successful, navigating to ProfileScreen.");
+                          
                           Navigator.pushReplacementNamed(
                             context,
                             ProfileScreen.id,
                           );
                         } else if (state.status == AuthStatus.failure) {
-                          log("Login failed, showing error snackbar.");
-                          messenger.showSnackBar(
+                             messenger.showSnackBar(
                             SnackBar(
                               content: Text(
                                 state.error?.message ??
