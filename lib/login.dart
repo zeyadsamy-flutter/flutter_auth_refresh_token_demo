@@ -150,7 +150,7 @@ class _LoginState extends State<Login> {
                         if (ModalRoute.of(context)?.isCurrent != true) return;
                         final messenger = ScaffoldMessenger.of(context)
                           ..hideCurrentSnackBar();
-                        log("Hiding current snackbar.");
+                        
                         if (state.status == AuthStatus.success) {
                           
                           Navigator.pushReplacementNamed(
