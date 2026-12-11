@@ -19,11 +19,6 @@ class DioClient {
         },
       ),
     );
-    log(
-      "DioClient initialized with baseUrl: https://dummyjson.com/auth,",
-    );
-    
     dio.interceptors.add(AuthInterceptor(dio));
-    log("Adding AuthInterceptor to Dio instance.");
   }
 }
